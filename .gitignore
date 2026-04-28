@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.ruff_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Notebooks
+.ipynb_checkpoints/
+notebooks/*.ipynb
+
+# Data (never commit raw data files)
+data/
+*.csv
+*.parquet
+*.json
+!seeds/*.csv
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
