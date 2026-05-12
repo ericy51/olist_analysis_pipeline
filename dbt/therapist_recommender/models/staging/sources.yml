@@ -1,0 +1,172 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw therapist data loaded from CSV files
+    tables:
+      - name: therapists
+        description: One row per therapist from source CSV
+        columns:
+          - name: provider_id
+            description: "unique identified for provider"
+            data_type: str
+          - name: first_name
+            description: "provider's legal first name"
+            data_type: str
+          - name: last_name
+            description: "provider's legal last name"
+            data_type: str
+          - name: email
+            description: "email address"
+            data_type: str
+          - name: phone
+            description: "phone number"
+            data_type: float64
+          - name: username
+            description: ""
+            data_type: str
+          - name: npi
+            description: ""
+            data_type: float64
+          - name: credentials
+            description: ""
+            data_type: str
+          - name: dw_created_at
+            description: ""
+            data_type: str
+          - name: target_hours
+            description: ""
+            data_type: float64
+          - name: primary_clinic_id
+            description: ""
+            data_type: str
+          - name: clinic_director_id
+            description: ""
+            data_type: str
+          - name: employment_type
+            description: ""
+            data_type: str
+          - name: acuity_calendar_id
+            description: ""
+            data_type: float64
+          - name: calendar_time_zone
+            description: ""
+            data_type: str
+          - name: license_number
+            description: ""
+            data_type: str
+          - name: mbc_specialty_types
+            description: ""
+            data_type: int64
+          - name: active
+            description: ""
+            data_type: bool
+          - name: first_start_date
+            description: ""
+            data_type: str
+          - name: last_end_date
+            description: ""
+            data_type: str
+          - name: current_employment_status
+            description: ""
+            data_type: str
+          - name: first_intake_availability_open_date
+            description: ""
+            data_type: str
+          - name: clinic_director_name
+            description: ""
+            data_type: str
+          - name: most_recent_employment_status
+            description: ""
+            data_type: str
+          - name: ramping_week_number
+            description: ""
+            data_type: int64
+          - name: welkin_provider_id
+            description: ""
+            data_type: str
+          - name: role
+            description: ""
+            data_type: float64
+          - name: zendesk_provider_id
+            description: ""
+            data_type: float64
+          - name: first_arrived_client_datetime_est
+            description: ""
+            data_type: str
+          - name: offboard_reason
+            description: ""
+            data_type: str
+          - name: cigna_credentialed_date
+            description: ""
+            data_type: str
+          - name: full_name
+            description: ""
+            data_type: str
+          - name: tellescope_provider_id
+            description: ""
+            data_type: str
+          - name: cigna_credentialed_end_date
+            description: ""
+            data_type: str
+          - name: on_leave_of_absence
+            description: ""
+            data_type: object
+          - name: aetna_last_credentialing_date
+            description: ""
+            data_type: str
+          - name: meets_aetna_sla
+            description: ""
+            data_type: bool
+          - name: gender
+            description: ""
+            data_type: str
+          - name: specialties
+            description: ""
+            data_type: int64
+          - name: in_person
+            description: ""
+            data_type: object
+          - name: most_recent_caseload_cap_approved_datetime_est
+            description: ""
+            data_type: str
+          - name: most_recent_caseload_cap_number_of_approved_weekly_clients
+            description: ""
+            data_type: float64
+          - name: personal_email
+            description: ""
+            data_type: str
+          - name: provider_birthdate
+            description: ""
+            data_type: str
+          - name: provider_age
+            description: ""
+            data_type: float64
+          - name: provider_ethnicity
+            description: ""
+            data_type: str
+          - name: primary_in_person_clinic_id
+            description: ""
+            data_type: str
+          - name: centivo_credentialed_date
+            description: ""
+            data_type: str
+          - name: centivo_credentialed_end_date
+            description: ""
+            data_type: str
+          - name: octave_core_user_id
+            description: ""
+            data_type: str
+          - name: primary_license_number
+            description: ""
+            data_type: str
+          - name: primary_credentials
+            description: ""
+            data_type: str
+          - name: provider_ehr
+            description: ""
+            data_type: str
+          - name: group_practice_ein
+            description: ""
+            data_type: str

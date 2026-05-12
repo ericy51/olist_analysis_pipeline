@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: dim_therapists
+    description: One row per therapist with cleaned features
+    columns:
+
+      - name: therapist_id
+        description: Natural key from source data
+        data_tests:
+          - unique
+          - not_null
