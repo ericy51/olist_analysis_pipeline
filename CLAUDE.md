@@ -43,7 +43,7 @@ Start API:            cd api && uvicorn main:app --reload --port 8000
 Run tests:            uv run pytest
 
 ### Pipeline
-Load MovieLens data:  uv run python pipeline/loaders/movielens.py
+Load therapist data:  uv run python pipeline/loaders/load_therapists.py
 Generate embeddings:  uv run python pipeline/embeddings/generate.py
 
 ## dbt model conventions

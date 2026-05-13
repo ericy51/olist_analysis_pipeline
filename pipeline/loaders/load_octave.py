@@ -15,11 +15,22 @@ def load_csv(filepath: str, table_name: str) -> None:
     # Add audit column
     df["loaded_at"] = pd.Timestamp.now()
 
+    with engine.begin() as conn:
+        exists = conn.execute(
+            sa.text(
+                "SELECT 1 FROM information_schema.tables "
+                "WHERE table_schema = 'raw' AND table_name = :t"
+            ),
+            {"t": table_name},
+        ).fetchone()
+        if exists:
+            conn.execute(sa.text(f"TRUNCATE TABLE raw.{table_name}"))
+
     df.to_sql(
         name=table_name,
         schema="raw",
         con=engine,
-        if_exists="replace",  # replace on reload — safe for raw layer
+        if_exists="append",
         index=False,
         method="multi",
         chunksize=500,
@@ -29,3 +40,5 @@ def load_csv(filepath: str, table_name: str) -> None:
 
 if __name__ == "__main__":
     load_csv("data/dim_providers.csv", "therapists")
+    load_csv("data/dim_clients.csv", "clients")
+    load_csv("data/ta.csv", "ta_scores")
