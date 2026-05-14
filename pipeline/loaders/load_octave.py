@@ -42,3 +42,4 @@ if __name__ == "__main__":
     load_csv("data/dim_providers.csv", "therapists")
     load_csv("data/dim_clients.csv", "clients")
     load_csv("data/ta.csv", "ta_scores")
+    load_csv("data/gad7.csv", "gad7_scores")

@@ -6,7 +6,7 @@ cleaned as (
     select
         client_id,
         clinic_id,
-        provider_id,
+        provider_id as therapist_id,
         therapeutic_alliance_finalized_datetime_est,
         therapeutic_alliance_completion_rank_order
     from source

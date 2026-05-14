@@ -48,6 +48,12 @@ sources:
           - name: last_touch_attribution_pre_booking_source
             description: Last touch attribution source recorded prior to first booking.
 
+      - name: gad7_scores
+        description: GAD-7 anxiety assessment scores per client visit.
+        columns:
+          - name: client_id
+            description: Client associated with the GAD-7 score.
+
       - name: ta_scores
         description: client therapeutic alliance score associated with provider_id and completion date
         columns:
