@@ -39,7 +39,15 @@ def load_csv(filepath: str, table_name: str) -> None:
 
 
 if __name__ == "__main__":
-    load_csv("data/dim_providers.csv", "therapists")
-    load_csv("data/dim_clients.csv", "clients")
-    load_csv("data/ta.csv", "ta_scores")
-    load_csv("data/gad7.csv", "gad7_scores")
+    load_csv("data/olist_orders_dataset.csv", "orders")
+    load_csv("data/olist_order_items_dataset.csv", "order_items")
+    load_csv("data/olist_customers_dataset.csv", "customers")
+    load_csv("data/olist_sellers_dataset.csv", "sellers")
+    load_csv("data/olist_products_dataset.csv", "products")
+    load_csv("data/olist_order_payments_dataset.csv", "order_payments")
+    load_csv("data/olist_order_reviews_dataset.csv", "order_reviews")
+    load_csv("data/olist_geolocation_dataset.csv", "geolocation")
+    load_csv(
+        "data/product_category_name_translation.csv",
+        "product_category_name_translation",
+    )

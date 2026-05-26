@@ -49,8 +49,8 @@ CREATE TABLE IF NOT EXISTS raw.sellers (
 CREATE TABLE IF NOT EXISTS raw.products (
     product_id TEXT PRIMARY KEY,
     product_category_name TEXT,
-    product_name_length INTEGER,
-    product_description_length INTEGER,
+    product_name_lenght INTEGER,
+    product_description_lenght INTEGER,
     product_photos_qty INTEGER,
     product_weight_g INTEGER,
     product_length_cm INTEGER,
@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS raw.order_payments (
 );
 
 CREATE TABLE IF NOT EXISTS raw.order_reviews (
-    review_id TEXT PRIMARY KEY,
+    review_id TEXT,
     order_id TEXT NOT NULL,
     review_score INTEGER CHECK (review_score BETWEEN 1 AND 5),
     review_comment_title TEXT,

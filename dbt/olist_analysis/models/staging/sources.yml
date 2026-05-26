@@ -3,232 +3,105 @@ version: 2
 sources:
   - name: raw
     schema: raw
-    description: Raw data loaded from CSV files, including clients and therapist providers.
+    description: Raw Olist e-commerce data loaded from CSV files.
     tables:
-      - name: clients
-        description: One row per client from source CSV. Contains onboarding, attribution, and panel status information.
+      - name: orders
+        description: One row per order. Contains status and all order timestamps.
         columns:
-          - name: client_id
-            description: Unique identifier for the client.
+          - name: order_id
+            description: Unique identifier for the order.
             tests:
               - unique
               - not_null
-          - name: client_created_at_datetime_est
-            description: Timestamp when the client record was created, in US Eastern time.
+          - name: customer_id
+            description: Foreign key to the customers table.
             tests:
               - not_null
-          - name: dw_created_at
-            description: Timestamp when the record was loaded into the data warehouse.
-          - name: client_source
-            description: Top-level channel or source through which the client was acquired.
-          - name: client_is_test
-            description: Flag indicating whether this is a test record that should be excluded from reporting.
-          - name: is_active
-            description: Flag indicating whether the client is currently active.
-          - name: onboarding_form_status
-            description: Current status of the client's onboarding form submission.
-          - name: welkin_patient_id
-            description: Corresponding patient identifier in the Welkin EHR system.
-          - name: zendesk_client_id
-            description: Corresponding client identifier in Zendesk.
-          - name: tellescope_client_id
-            description: Corresponding client identifier in Tellescope.
-          - name: octave_core_user_id
-            description: Corresponding user identifier in Octave Core.
-          - name: referring_provider_id
-            description: Foreign key to the referring provider.
-          - name: most_recent_client_plan_insurer
-            description: Most recent insurance plan associated with the client.
-          - name: most_recent_termination_reason
-            description: Reason for the client's most recent termination from care.
-          - name: last_touch_attribution_source
-            description: Last marketing or referral source attributed before conversion.
-          - name: last_touch_attribution_pre_acquisition_source
-            description: Last touch attribution source recorded prior to acquisition.
-          - name: last_touch_attribution_pre_booking_source
-            description: Last touch attribution source recorded prior to first booking.
 
-      - name: gad7_scores
-        description: GAD-7 anxiety assessment scores per client visit.
+      - name: order_items
+        description: One row per item within an order. An order can have multiple items.
         columns:
-          - name: client_id
-            description: Client associated with the GAD-7 score.
+          - name: order_id
+            description: Foreign key to the orders table.
+            tests:
+              - not_null
+          - name: order_item_id
+            description: Sequential item number within the order.
+            tests:
+              - not_null
+          - name: product_id
+            description: Foreign key to the products table.
+          - name: seller_id
+            description: Foreign key to the sellers table.
 
-      - name: ta_scores
-        description: client therapeutic alliance score associated with provider_id and completion date
+      - name: customers
+        description: One row per customer_id. A unique customer may appear multiple times with different customer_ids.
         columns:
-          - name: client_id
-            description: "client_id associated with ta score"
-          - name: clinic_id
-            description: "clinic_id associated with the visit"
-          - name: provider_id
-            description: "provider_id associated with the client"
-
-      - name: therapists
-        description: One row per therapist from source CSV
-        columns:
-          - name: provider_id
-            description: "unique identified for provider"
-            data_type: str
+          - name: customer_id
+            description: Unique identifier per order — not a true unique customer key.
             tests:
               - unique
               - not_null
-          - name: first_name
-            description: "provider's legal first name"
-            data_type: str
-          - name: last_name
-            description: "provider's legal last name"
-            data_type: str
-          - name: email
-            description: "email address"
-            data_type: str
-          - name: phone
-            description: "phone number"
-            data_type: float64
-          - name: username
-            description: ""
-            data_type: str
-          - name: npi
-            description: ""
-            data_type: float64
-          - name: credentials
-            description: ""
-            data_type: str
-          - name: dw_created_at
-            description: ""
-            data_type: str
-          - name: target_hours
-            description: ""
-            data_type: float64
-          - name: primary_clinic_id
-            description: ""
-            data_type: str
-          - name: clinic_director_id
-            description: ""
-            data_type: str
-          - name: employment_type
-            description: ""
-            data_type: str
-          - name: acuity_calendar_id
-            description: ""
-            data_type: float64
-          - name: calendar_time_zone
-            description: ""
-            data_type: str
-          - name: license_number
-            description: ""
-            data_type: str
-          - name: mbc_specialty_types
-            description: ""
-            data_type: int64
-          - name: active
-            description: ""
-            data_type: bool
-          - name: first_start_date
-            description: ""
-            data_type: str
-          - name: last_end_date
-            description: ""
-            data_type: str
-          - name: current_employment_status
-            description: ""
-            data_type: str
-          - name: first_intake_availability_open_date
-            description: ""
-            data_type: str
-          - name: clinic_director_name
-            description: ""
-            data_type: str
-          - name: most_recent_employment_status
-            description: ""
-            data_type: str
-          - name: ramping_week_number
-            description: ""
-            data_type: int64
-          - name: welkin_provider_id
-            description: ""
-            data_type: str
-          - name: role
-            description: ""
-            data_type: float64
-          - name: zendesk_provider_id
-            description: ""
-            data_type: float64
-          - name: first_arrived_client_datetime_est
-            description: ""
-            data_type: str
-          - name: offboard_reason
-            description: ""
-            data_type: str
-          - name: cigna_credentialed_date
-            description: ""
-            data_type: str
-          - name: full_name
-            description: ""
-            data_type: str
-          - name: tellescope_provider_id
-            description: ""
-            data_type: str
-          - name: cigna_credentialed_end_date
-            description: ""
-            data_type: str
-          - name: on_leave_of_absence
-            description: ""
-            data_type: object
-          - name: aetna_last_credentialing_date
-            description: ""
-            data_type: str
-          - name: meets_aetna_sla
-            description: ""
-            data_type: bool
-          - name: gender
-            description: ""
-            data_type: str
-          - name: specialties
-            description: ""
-            data_type: int64
-          - name: in_person
-            description: ""
-            data_type: object
-          - name: most_recent_caseload_cap_approved_datetime_est
-            description: ""
-            data_type: str
-          - name: most_recent_caseload_cap_number_of_approved_weekly_clients
-            description: ""
-            data_type: float64
-          - name: personal_email
-            description: ""
-            data_type: str
-          - name: provider_birthdate
-            description: ""
-            data_type: str
-          - name: provider_age
-            description: ""
-            data_type: float64
-          - name: provider_ethnicity
-            description: ""
-            data_type: str
-          - name: primary_in_person_clinic_id
-            description: ""
-            data_type: str
-          - name: centivo_credentialed_date
-            description: ""
-            data_type: str
-          - name: centivo_credentialed_end_date
-            description: ""
-            data_type: str
-          - name: octave_core_user_id
-            description: ""
-            data_type: str
-          - name: primary_license_number
-            description: ""
-            data_type: str
-          - name: primary_credentials
-            description: ""
-            data_type: str
-          - name: provider_ehr
-            description: ""
-            data_type: str
-          - name: group_practice_ein
-            description: ""
-            data_type: str
+          - name: customer_unique_id
+            description: True unique customer identifier across orders.
+            tests:
+              - not_null
+
+      - name: sellers
+        description: One row per seller.
+        columns:
+          - name: seller_id
+            description: Unique identifier for the seller.
+            tests:
+              - unique
+              - not_null
+
+      - name: products
+        description: One row per product.
+        columns:
+          - name: product_id
+            description: Unique identifier for the product.
+            tests:
+              - unique
+              - not_null
+          - name: product_category_name
+            description: Product category in Portuguese.
+
+      - name: order_payments
+        description: One row per payment sequence per order. An order can have multiple payments.
+        columns:
+          - name: order_id
+            description: Foreign key to the orders table.
+            tests:
+              - not_null
+          - name: payment_sequential
+            description: Payment sequence number within the order.
+            tests:
+              - not_null
+
+      - name: order_reviews
+        description: One row per review. Note the source data contains duplicate review_ids.
+        columns:
+          - name: order_id
+            description: Foreign key to the orders table.
+            tests:
+              - not_null
+          - name: review_score
+            description: Review score from 1 (worst) to 5 (best).
+
+      - name: geolocation
+        description: Zip code prefix to latitude/longitude mappings. Multiple rows per zip code prefix.
+        columns:
+          - name: geolocation_zip_code_prefix
+            description: First 5 digits of the Brazilian zip code.
+
+      - name: product_category_name_translation
+        description: Lookup table mapping Portuguese product category names to English.
+        columns:
+          - name: product_category_name
+            description: Product category name in Portuguese.
+            tests:
+              - unique
+              - not_null
+          - name: product_category_name_english
+            description: Product category name in English.
