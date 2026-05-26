@@ -1,12 +1,12 @@
-therapist_recommender:
+olist_analysis:
   target: dev
   outputs:
     dev:
       type: postgres
       host: localhost
       port: 5432
-      dbname: recsys
-      user: recsys
-      password: recsys
+      dbname: olist
+      user: olist
+      password: olist
       schema: staging
       threads: 4

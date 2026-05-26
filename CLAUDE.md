@@ -1,22 +1,23 @@
-# recsys — Recommendation System
+# olist_analysis_pipeline — E-Commerce Analysis Pipeline
 
-A personal project to build a recommendation system backed by a vector store,
-with dbt for data transformation and FastAPI for serving.
+An AI-enabled analysis pipeline built on the Olist Brazilian e-commerce dataset,
+with dbt for data transformation and a notebook-based analyst workflow augmented by Claude.
 
 ## Stack
 
 - Python 3.12, managed with `uv`
 - Postgres 16 + pgvector (local via Docker)
 - dbt-postgres for transformations
-- sentence-transformers for embeddings
-- FastAPI for the recommendation API
+- Anthropic Claude API for AI-assisted analysis
+- DuckDB for notebook queries
+- FastAPI for serving
 
 ## Repo layout
 
 dbt/          — all dbt models, tests, and seeds
-pipeline/     — embedding generation and data loading scripts
+pipeline/     — data loading scripts
 api/          — FastAPI application
-notebooks/    — exploratory analysis
+notebooks/    — exploratory analysis and AI-assisted EDA
 init/         — Postgres init SQL (runs on first docker compose up)
 scripts/      — one-off utility scripts
 
@@ -26,25 +27,25 @@ scripts/      — one-off utility scripts
 Start database:       docker compose up -d
 Stop database:        docker compose down
 Reset database:       docker compose down -v && docker compose up -d
-Open psql:            docker exec -it recsys_db psql -U recsys -d recsys
+Open psql:            docker exec -it olist_db psql -U olist -d olist
 Install deps:         uv sync --all-groups
 Activate venv:        source .venv/bin/activate
 
 ### dbt
-Run all models:       cd dbt && dbt run
-Build + test:         cd dbt && dbt build
-Test only:            cd dbt && dbt test
-Run one model:        cd dbt && dbt run --select MODEL_NAME
-Compile (no execute): cd dbt && dbt compile
-Generate docs:        cd dbt && dbt docs generate && dbt docs serve
+Run all models:       cd dbt/olist_analysis && uv run dbt run
+Build + test:         cd dbt/olist_analysis && uv run dbt build
+Test only:            cd dbt/olist_analysis && uv run dbt test
+Run one model:        cd dbt/olist_analysis && uv run dbt run --select MODEL_NAME
+Compile (no execute): cd dbt/olist_analysis && uv run dbt compile
+Generate docs:        cd dbt/olist_analysis && uv run dbt docs generate && uv run dbt docs serve
 
 ### API
 Start API:            cd api && uvicorn main:app --reload --port 8000
 Run tests:            uv run pytest
 
 ### Pipeline
-Load therapist data:  uv run python pipeline/loaders/load_therapists.py
-Generate embeddings:  uv run python pipeline/embeddings/generate.py
+Load Olist data:      uv run python pipeline/loaders/load_olist.py
+Start notebook:       uv run jupyter notebook notebooks/ai_explore.ipynb
 
 ## dbt model conventions
 
@@ -66,4 +67,4 @@ Generate embeddings:  uv run python pipeline/embeddings/generate.py
 
 Copy .env.example to .env and fill in values before running anything.
 Required: DATABASE_URL, POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB,
-          POSTGRES_USER, POSTGRES_PASSWORD
+          POSTGRES_USER, POSTGRES_PASSWORD, ANTHROPIC_API_KEY
